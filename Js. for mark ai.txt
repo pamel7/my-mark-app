@@ -1,0 +1,31 @@
+const input = document.getElementById('command-input');
+const display = document.getElementById('display-area');
+
+let memoryBank = JSON.parse(localStorage.getItem('m_bank')) || [];
+
+function addMessage(text, sender) {
+  const div = document.createElement('div');
+  div.className = sender === 'user' ? 'msg-user' : 'msg-ai';
+  div.innerText = text;
+  display.appendChild(div);
+  display.scrollTop = display.scrollHeight;
+}
+
+input.addEventListener('keypress', function (e) {
+  if (e.key === 'Enter' && input.value.trim() !== "") {
+    const val = input.value.trim();
+    addMessage(val, 'user');
+    
+    if (val.toLowerCase().startsWith('save ')) {
+      const data = val.substring(5);
+      memoryBank.push(data);
+      localStorage.setItem('m_bank', JSON.stringify(memoryBank));
+      addMessage("M.A.R.K.: Data saved.", 'ai');
+    } else if (val.toLowerCase() === 'read') {
+      addMessage("M.A.R.K. Memory: " + (memoryBank.length ? memoryBank.join(', ') : "Empty"), 'ai');
+    } else {
+      addMessage("M.A.R.K.: Command received.", 'ai');
+    }
+    input.value = '';
+  }
+});

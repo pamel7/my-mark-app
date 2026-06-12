@@ -1,0 +1,8 @@
+{
+  "name": "M.A.R.K. AI",
+  "short_name": "MARK",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#007bff"
+}
